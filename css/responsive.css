@@ -1,0 +1,486 @@
+/* Prism — tablet & mobile responsive overrides */
+
+/* ─── Mobile nav toggle (hidden on desktop) ─── */
+.nav-toggle {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 44px;
+  height: 44px;
+  margin-left: auto;
+  padding: 10px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  border-radius: 8px;
+  flex-shrink: 0;
+}
+
+.nav-toggle:hover { background: var(--prism-purple-pale); }
+
+.nav-toggle-bar {
+  display: block;
+  width: 22px;
+  height: 2px;
+  background: var(--text-dark);
+  border-radius: 2px;
+  transition: transform 0.25s, opacity 0.25s;
+}
+
+body.nav-open .nav-toggle-bar:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+body.nav-open .nav-toggle-bar:nth-child(2) { opacity: 0; }
+body.nav-open .nav-toggle-bar:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+body.nav-open { overflow: hidden; }
+
+/* Desktop: keep tabs + CTAs on one row inside the sticky header */
+@media (min-width: 1281px) {
+  .nav-inner {
+    height: auto;
+    min-height: 72px;
+    flex-wrap: nowrap;
+  }
+
+  .nav-panel {
+    display: flex;
+    align-items: stretch;
+    flex: 1;
+    min-width: 0;
+  }
+
+  .nav-tabs {
+    flex: 1;
+    min-width: 0;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  .nav-tabs::-webkit-scrollbar { display: none; }
+
+  .nav-actions {
+    flex-shrink: 0;
+    align-self: center;
+    padding-left: 0.75rem;
+  }
+}
+
+/* ─── Large tablet (≤1200px) ─── */
+@media (max-width: 1200px) {
+  .topbar,
+  .nav-inner,
+  .section,
+  .section-sm,
+  .footer-main,
+  .footer-bottom,
+  .cta-band,
+  .section-divider {
+    padding-left: 2.5rem;
+    padding-right: 2.5rem;
+  }
+
+  .logo-wrap { margin-right: 1.5rem; }
+
+  .nav-tab > a {
+    padding: 0 0.65rem;
+    font-size: 0.88rem;
+  }
+
+  .card-grid-4,
+  .product-grid,
+  .presence-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .presence-cards-row {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .footer-main {
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 2rem;
+  }
+
+  .footer-brand {
+    grid-column: 1 / -1;
+  }
+}
+
+/* ─── Tablet / narrow desktop (≤1280px) — hamburger nav ─── */
+@media (max-width: 1280px) {
+  .nav-toggle { display: flex; }
+
+  .nav-inner {
+    padding: 0 1.25rem;
+    height: 64px;
+    min-height: 64px;
+    flex-wrap: nowrap;
+    position: relative;
+  }
+
+  .nav-panel {
+    display: none;
+    position: fixed;
+    top: 64px;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 199;
+    background: white;
+    flex-direction: column;
+    padding: 1.25rem 1.5rem 2rem;
+    overflow-y: auto;
+    border-top: 1px solid var(--border);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.12);
+  }
+
+  body.nav-open .nav-panel { display: flex; }
+
+  .nav-tabs {
+    flex-direction: column;
+    height: auto;
+    width: 100%;
+    gap: 0;
+  }
+
+  .nav-tab {
+    width: 100%;
+    height: auto;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-tab > a {
+    width: 100%;
+    height: auto;
+    padding: 1rem 0;
+    font-size: 1rem;
+    white-space: normal;
+  }
+
+  .nav-tab > a::after { display: none; }
+
+  .nav-actions {
+    flex-direction: column;
+    width: 100%;
+    margin-left: 0;
+    margin-top: 1.25rem;
+    gap: 0.75rem;
+  }
+
+  .nav-actions .btn-nav {
+    width: 100%;
+    text-align: center;
+    padding: 0.85rem 1rem;
+  }
+}
+
+/* ─── Tablet layout (≤1024px) ─── */
+@media (max-width: 1024px) {
+  .hero,
+  .split,
+  .voices-feature,
+  .careers-split {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+
+  .split-reverse { direction: ltr; }
+
+  .card-grid-3,
+  .people-grid,
+  .disease-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .stats-row {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .stat-cell:nth-child(2) { border-right: none; }
+  .stat-cell:nth-child(odd) { border-right: 1px solid var(--border); }
+
+  .pillar-grid,
+  .timeline-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .page-hero {
+    padding: 3.5rem 2.5rem 2.5rem;
+  }
+}
+
+/* ─── Mobile (≤768px) ─── */
+@media (max-width: 768px) {
+  html { font-size: 15px; }
+
+  .topbar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.5rem;
+    padding: 0.6rem 1rem;
+    font-size: 0.7rem;
+    text-align: center;
+  }
+
+  .topbar > div:first-child {
+    line-height: 1.4;
+  }
+
+  .topbar > div:last-child {
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.75rem !important;
+  }
+
+  .nav-inner { padding: 0 1rem; }
+
+  .logo-wrap img { height: 36px !important; }
+
+  .section,
+  .section-sm {
+    padding: 3.5rem 1.25rem;
+  }
+
+  .section-divider {
+    margin: 0 1.25rem;
+  }
+
+  .page-hero {
+    padding: 3rem 1.25rem 2rem;
+    overflow-x: hidden;
+  }
+
+  .page-hero h1 {
+    font-size: clamp(1.5rem, 7vw, 1.75rem);
+    overflow-wrap: break-word;
+    word-wrap: break-word;
+    hyphens: auto;
+    max-width: 100%;
+  }
+
+  .page-hero p {
+    overflow-wrap: break-word;
+    word-wrap: break-word;
+    max-width: 100%;
+    font-size: 0.95rem;
+  }
+
+  .hero-video-section {
+    min-height: 70vh;
+    height: auto;
+  }
+
+  .hv-inner {
+    padding: 4.5rem 1.25rem 5rem;
+    gap: 1rem;
+  }
+
+  .hv-headline { font-size: 1.75rem; }
+
+  .hv-cta-row {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .hv-cta-row a {
+    width: 100%;
+    text-align: center;
+  }
+
+  .hv-controls {
+    bottom: 1rem;
+    right: 1rem;
+  }
+
+  .hv-scroll-cue { display: none; }
+
+  .stats-row {
+    grid-template-columns: 1fr;
+  }
+
+  .stat-cell {
+    border-right: none !important;
+    border-bottom: 1px solid var(--border);
+    padding: 2rem 1.5rem;
+  }
+
+  .stat-cell:last-child { border-bottom: none; }
+
+  .stat-num { font-size: 2.75rem; }
+
+  .card-grid-3,
+  .card-grid-4,
+  .people-grid,
+  .disease-grid,
+  .product-grid,
+  .presence-grid,
+  .pillar-grid {
+    grid-template-columns: 1fr;
+    margin-top: 2rem;
+  }
+
+  .disease-grid { border-radius: 12px; }
+
+  .presence-cards-row {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .split-visual {
+    min-height: 220px;
+    font-size: 4rem !important;
+  }
+
+  .voices-feature {
+    padding: 2rem 1.5rem;
+    border-radius: 16px;
+  }
+
+  .voices-feature::before { font-size: 6rem; }
+
+  .voices-title { font-size: 1.75rem; }
+
+  .portfolio-header {
+    flex-direction: column;
+    align-items: stretch;
+    margin-top: 0;
+  }
+
+  .filter-tabs {
+    overflow-x: auto;
+    flex-wrap: nowrap;
+    padding-bottom: 0.5rem;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+  }
+
+  .filter-tab {
+    flex-shrink: 0;
+  }
+
+  .product-img-area { height: 180px; }
+
+  .cta-band {
+    padding: 3rem 1.25rem;
+    grid-template-columns: 1fr;
+    text-align: center;
+    gap: 1.5rem;
+  }
+
+  .cta-band > div:last-child {
+    flex-direction: column !important;
+    width: 100%;
+  }
+
+  .cta-band a {
+    width: 100%;
+    text-align: center;
+    white-space: normal !important;
+  }
+
+  .footer-main {
+    grid-template-columns: 1fr;
+    padding: 3rem 1.25rem;
+    gap: 2rem;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+    gap: 1rem;
+    text-align: center;
+    padding: 1.25rem;
+  }
+
+  .footer-bottom > div:last-child {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1rem !important;
+  }
+
+  .global-map-container { border-radius: 12px; }
+
+  .map-legend {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .marquee-item { font-size: 0.85rem; }
+
+  .timeline-grid { grid-template-columns: 1fr; }
+
+  .btn-cta-primary,
+  .btn-white,
+  .hv-btn-primary,
+  .hv-btn-ghost {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+}
+
+/* ─── Small phones (≤480px) ─── */
+@media (max-width: 480px) {
+  .topbar > div:first-child {
+    font-size: 0.65rem;
+  }
+
+  .presence-cards-row {
+    grid-template-columns: 1fr;
+  }
+
+  .btn-nav-outline { display: none; }
+
+  .nav-actions .btn-nav-outline { display: none; }
+
+  .hv-inner { padding-top: 4rem; }
+
+  .section-title { font-size: 1.65rem; }
+}
+
+/* ─── Reduced motion (unchanged behavior) ─── */
+/* ─── Story page (prism-story.html) ─── */
+@media (max-width: 1024px) {
+  .story-nav {
+    padding: 1rem 1.25rem;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  .story-nav img { height: 32px !important; }
+
+  .story-hero {
+    padding: 6rem 1.25rem 3rem;
+    min-height: auto;
+  }
+
+  .story-hero-title { font-size: clamp(2rem, 8vw, 3.5rem); }
+
+  .timeline-section { padding: 3rem 1.25rem; }
+
+  .timeline-item,
+  .timeline-item:nth-child(even) {
+    flex-direction: column;
+    align-items: flex-start;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    text-align: left !important;
+  }
+
+  .timeline-spine { left: 1rem; }
+
+  .milestone-card { margin-left: 2.5rem; }
+}
+
+@media (max-width: 768px) {
+  .story-cta { padding: 3rem 1.25rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-panel { transition: none; }
+  .nav-toggle-bar { transition: none; }
+}
